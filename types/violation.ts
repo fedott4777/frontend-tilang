@@ -8,7 +8,7 @@ export interface Violation {
   jenis_pelanggaran: 'tidak_pakai_helm' | 'helm_tidak_standar';
   tanggal_kejadian: string;
   lokasi: string;
-  foto_bukti?: string;
+  foto_bukti?: string | null;  // ← tambah | null
   denda: number;
   status: 'proses' | 'lunas' | 'banding';
   keterangan?: string;

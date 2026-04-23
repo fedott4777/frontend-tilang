@@ -16,13 +16,17 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
   if (!isAuthenticated) return null;
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="flex">
-        <Sidebar />
-        <div className="flex-1 flex flex-col">
-          <Header />
-          <main className="flex-1 p-6">{children}</main>
-        </div>
+    <div className="min-h-screen bg-slate-50/50 flex">
+      {/* Sidebar tetap di kiri */}
+      <Sidebar />
+      
+      <div className="flex-1 flex flex-col min-w-0">
+        <Header />
+        <main className="flex-1 p-8 overflow-y-auto">
+          <div className="max-w-7xl mx-auto animate-in fade-in duration-500">
+            {children}
+          </div>
+        </main>
       </div>
     </div>
   );
